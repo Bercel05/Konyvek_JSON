@@ -51,7 +51,41 @@ namespace Konyvek_JSON
             string fajlba = JsonSerializer.Serialize(root, options);
             File.WriteAllText("konyvek.json", fajlba);
         }
+        private void AddKonyv_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Kiado ujKiado = new Kiado(
+                    KiadoNevTextBox.Text,
+                    int.Parse(KiadasEvTextBox.Text),
+                    OrszagTextBox.Text
+                );
+
+                Konyv uj = new Konyv(
+                    CimTextBox.Text,
+                    SzerzokTextBox.Text.Split(',').ToList(),
+                    ujKiado,
+                    int.Parse(OldalszamTextBox.Text),
+                    KategoriakTextBox.Text.Split(',').ToList(),
+
+                    int.Parse(ArTextBox.Text),
+                    ElkeszultCheckBox.IsChecked == true
+                );
+
+                konyvek.Add(uj);
+                KonyvDataGrid.Items.Refresh();
+                Kiir();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Hibás adatbevitel: {ex.Message}");
+            }
+        }
+
+
 
 
     }
+
+
 }
