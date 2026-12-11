@@ -12,12 +12,21 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <DataGrid x:Name="KonyvDataGrid" Grid.Column="1" SelectionChanged="ChooseKonyv_Click" AutoGenerateColumns="True" IsReadOnly="True"/>
+        <DataGrid x:Name="KonyvDataGrid" Grid.Column="1"  />
 
         <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="8">
                 <Label Content="Cím" Margin="0,0,0,2"/>
                 <TextBox x:Name="CimTextBox" Margin="0,0,0,6"/>
+
+                <Label Content="Szerzők(vesszővel elválasztva ha több van)" Margin="0,0,0,2"/>
+                <TextBox x:Name="SzerzokTextBox" Margin="0,0,0,6"/>
+                <Label Content="Kiadó neve" Margin="0,0,0,2"/>
+                <TextBox x:Name="KiadoNevTextBox" Margin="0,0,0,6"/>
+                <Label Content="Kiadás éve" Margin="0,0,0,2"/>
+                <TextBox x:Name="KiadasEvTextBox" Margin="0,0,0,6"/>
+
+
 
             </StackPanel>
         </ScrollViewer>
