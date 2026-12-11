@@ -108,5 +108,34 @@ namespace Konyvek_JSON
             }
         }
 
+        private void Modositas(object sender, RoutedEventArgs e)
+        {
+            if (KonyvDataGrid.SelectedItem is Konyv)
+            {
+                try
+                {
+                    var k = KonyvDataGrid.SelectedItem as Konyv;
+                    k.cim = CimTextBox.Text;
+                    k.szerzok = SzerzokTextBox.Text.Split(',').ToList();
+                    if (k.kiado == null) k.kiado = new Kiado();
+                    k.kiado.nev = KiadoNevTextBox.Text;
+                    k.kiado.kiadas_ev = int.Parse(KiadasEvTextBox.Text);
+                    k.kiado.orszag = OrszagTextBox.Text;
+                    k.oldalszam = int.Parse(OldalszamTextBox.Text);
+                    k.kategoriak = KategoriakTextBox.Text.Split(',').ToList();
+
+                    k.ar = int.Parse(ArTextBox.Text);
+                    k.elkeszult = ElkeszultCheckBox.IsChecked == true;
+
+                    KonyvDataGrid.Items.Refresh();
+                    Kiir();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Hibás adatbevitel: {ex.Message}");
+                }
+            }
+        }
     }
-    }
+}
+

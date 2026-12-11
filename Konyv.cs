@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Konyvek_JSON
 {
@@ -58,7 +59,7 @@ namespace Konyvek_JSON
             this.ar = ar;
             this.elkeszult = elkeszult;
         }
-
+       
     }
     public class KonyvtarRoot
     {
