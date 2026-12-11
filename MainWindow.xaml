@@ -25,6 +25,19 @@
                 <TextBox x:Name="KiadoNevTextBox" Margin="0,0,0,6"/>
                 <Label Content="Kiadás éve" Margin="0,0,0,2"/>
                 <TextBox x:Name="KiadasEvTextBox" Margin="0,0,0,6"/>
+                <Label Content="Ország" Margin="0,0,0,2"/>
+                <TextBox x:Name="OrszagTextBox" Margin="0,0,0,6"/>
+                <Label Content="Oldalszám" Margin="0,0,0,2"/>
+                <TextBox x:Name="OldalszamTextBox" Margin="0,0,0,6"/>
+
+                <Label Content="Kategóriák (vesszővel)" Margin="0,0,0,2"/>
+                <TextBox x:Name="KategoriakTextBox" Margin="0,0,0,6"/>
+
+                <Label Content="Ár" Margin="0,0,0,2"/>
+                <TextBox x:Name="ArTextBox" Margin="0,0,0,6"/>
+
+                <CheckBox x:Name="ElkeszultCheckBox" Content="Elkészült" IsChecked="True" Margin="0,4,0,10"/>
+
 
 
 

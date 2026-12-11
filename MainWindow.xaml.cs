@@ -40,6 +40,18 @@ namespace Konyvek_JSON
                 MessageBox.Show($"Hiba történt a könyvek betöltésekor: {e.Message}");
             }
         }
+        private void Kiir()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            var root = new KonyvtarRoot { konyvtar = konyvek };
+            string fajlba = JsonSerializer.Serialize(root, options);
+            File.WriteAllText("konyvek.json", fajlba);
+        }
+
 
     }
 }
