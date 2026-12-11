@@ -5,8 +5,21 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Konyvek_JSON"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+          Title="Könyvtár" Height="620" Width="1000">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
+        <DataGrid x:Name="KonyvDataGrid" Grid.Column="1" SelectionChanged="ChooseKonyv_Click" AutoGenerateColumns="True" IsReadOnly="True"/>
+
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="8">
+                <Label Content="Cím" Margin="0,0,0,2"/>
+                <TextBox x:Name="CimTextBox" Margin="0,0,0,6"/>
+
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Window>
