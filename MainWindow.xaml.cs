@@ -81,6 +81,16 @@ namespace Konyvek_JSON
                 MessageBox.Show($"Hibás adatbevitel: {ex.Message}");
             }
         }
+        private void DeleteKonyv_Click(object sender, RoutedEventArgs e)
+        {
+            if (KonyvDataGrid.SelectedItem is Konyv)
+            {
+                var k = KonyvDataGrid.SelectedItem as Konyv;
+                konyvek.Remove(k);
+                KonyvDataGrid.Items.Refresh();
+                Kiir();
+            }
+        }
 
 
 

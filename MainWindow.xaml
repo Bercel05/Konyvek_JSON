@@ -38,6 +38,7 @@
 
                 <CheckBox x:Name="ElkeszultCheckBox" Content="Elkészült" IsChecked="True" Margin="0,4,0,10"/>
                 <Button Content="Könyv hozzáadása" Click="AddKonyv_Click" Margin="0,0,0,5"/>
+                <Button Content="Könyv törlése" Click="DeleteKonyv_Click" Margin="0,0,0,5"/>
 
 
 
