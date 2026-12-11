@@ -91,11 +91,22 @@ namespace Konyvek_JSON
                 Kiir();
             }
         }
-
-
-
+        private void ChooseKonyv_Click(object sender, SelectionChangedEventArgs e)
+        {
+            if (KonyvDataGrid.SelectedItem is Konyv)
+            {
+                var k = KonyvDataGrid.SelectedItem as Konyv;
+                CimTextBox.Text = k.cim;
+                SzerzokTextBox.Text = string.Join(", ", k.szerzok ?? new List<string>());
+                KiadoNevTextBox.Text = k.kiado?.nev ?? "";
+                KiadasEvTextBox.Text = k.kiado?.kiadas_ev.ToString() ?? "0";
+                OrszagTextBox.Text = k.kiado?.orszag ?? "";
+                OldalszamTextBox.Text = k.oldalszam.ToString();
+                KategoriakTextBox.Text = string.Join(", ", k.kategoriak ?? new List<string>());
+                ArTextBox.Text = k.ar.ToString();
+                ElkeszultCheckBox.IsChecked = k.elkeszult;
+            }
+        }
 
     }
-
-
-}
+    }
